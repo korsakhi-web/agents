@@ -44,7 +44,7 @@ export class OpenCodeAgent extends DurableObject<Env> {
               entry.cause
             )
         },
-        plugins: [this.ai.plugin, workspacePlugin(this.workspace), githubMcpPlugin(this.env.GITHUB_MCP_TOKEN)]
+        plugins: [this.ai.plugin, workspacePlugin(this.workspace), githubMcpPlugin(this.env.GITHUB_MCP_TOKEN, this.ctx.storage.kv)]
       }),
     // Low effort: with more, the model sometimes writes its whole answer
     // into its reasoning.
