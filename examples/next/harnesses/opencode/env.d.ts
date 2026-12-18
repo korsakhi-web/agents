@@ -9,6 +9,6 @@ declare namespace Cloudflare {
     mainModule: typeof import("./src/server");
     durableNamespaces: "OpenCodeAgent";
   }
-  interface Env extends __BaseEnv_Env {}
+  interface Env extends __BaseEnv_Env { GITHUB_MCP_TOKEN?: string; }
 }
-interface Env extends __BaseEnv_Env {}
+interface Env extends __BaseEnv_Env { GITHUB_MCP_TOKEN?: string; }

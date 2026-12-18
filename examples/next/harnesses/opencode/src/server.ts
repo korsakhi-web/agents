@@ -8,6 +8,7 @@ import { createAI } from "agents/models/opencode";
 import { WebSockets } from "agents/websockets";
 import { OpenCodeSessionSockets } from "./sockets";
 import { workspacePlugin } from "./workspace";
+import { githubMcpPlugin } from "./github-mcp";
 
 export const MODEL_ID = "@cf/zai-org/glm-4.7-flash";
 
@@ -43,7 +44,7 @@ export class OpenCodeAgent extends DurableObject<Env> {
               entry.cause
             )
         },
-        plugins: [this.ai.plugin, workspacePlugin(this.workspace)]
+        plugins: [this.ai.plugin, workspacePlugin(this.workspace), githubMcpPlugin(this.env.GITHUB_MCP_TOKEN)]
       }),
     // Low effort: with more, the model sometimes writes its whole answer
     // into its reasoning.
