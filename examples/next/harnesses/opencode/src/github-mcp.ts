@@ -108,8 +108,24 @@ export function githubMcpPlugin(
               throw new Error("Another GitHub file update is in progress.");
             }
 
-            const path = validatePath(input.path);
-            const bytes = new TextEncoder().encode(input.content);
+            if (
+              typeof input !== "object" ||
+              input === null ||
+              Array.isArray(input)
+            ) {
+              throw new Error("Input must contain a valid path and content.");
+            }
+
+            const record = input as Record<string, unknown>;
+            const rawPath = record.path;
+            const content = record.content;
+
+            if (typeof rawPath !== "string" || typeof content !== "string") {
+              throw new Error("Both path and content must be strings.");
+            }
+
+            const path = validatePath(rawPath);
+            const bytes = new TextEncoder().encode(content);
 
             if (bytes.byteLength > MAX_FILE_BYTES) {
               throw new Error("File exceeds the 256 KiB safety limit.");
