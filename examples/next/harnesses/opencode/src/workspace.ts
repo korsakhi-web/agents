@@ -49,7 +49,7 @@ export function workspacePlugin(
               const text = content
                 .map((part) => (part.type === "text" ? part.text : ""))
                 .join("\n");
-              if (isError) throw new Error(text || \`\${tool.name} failed\`);
+              if (isError) throw new Error(text || `${tool.name} failed`);
               return { content: text };
             }
           });
