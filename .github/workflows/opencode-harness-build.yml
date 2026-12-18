@@ -1,0 +1,43 @@
+name: OpenCode Harness Free Build Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build OpenCode without deployment
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Install pnpm and Node.js
+        uses: pnpm/setup@c9883cc79df532ad1a7b81bf9ab944ceb090d65c
+        with:
+          runtime: node@22
+          cache: true
+          install: false
+
+      - name: Install OpenCode Harness dependencies
+        run: pnpm install --frozen-lockfile --filter '@cloudflare/agents-next-opencode-harness-example...'
+
+      - name: Build OpenCode Harness
+        run: pnpm --filter '@cloudflare/agents-next-opencode-harness-example' build
+
+      - name: Bundle Worker without deployment
+        run: |
+          pnpm --filter '@cloudflare/agents-next-opencode-harness-example' exec wrangler deploy --dry-run --outdir "$RUNNER_TEMP/opencode-harness-bundle"
+
+      - name: Check bundle size
+        run: |
+          BUNDLE="$RUNNER_TEMP/opencode-harness-bundle"
+          test -d "$BUNDLE"
+          SIZE=$(du -sb "$BUNDLE" | cut -f1)
+          echo "Uncompressed bundle size: $SIZE bytes"
+          echo "Cloudflare Worker size limit: 67108864 bytes"
+          test "$SIZE" -le 67108864
