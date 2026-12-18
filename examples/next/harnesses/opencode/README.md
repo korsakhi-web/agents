@@ -22,7 +22,7 @@ This example is the only documentation for them for now.
         models: { fetch: false, snapshot: false },
         plugins: [this.ai.plugin]
       }),
-    defaults: { model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017") }
+    defaults: { model: this.ai("@cf/zai-org/glm-4.7-flash") }
   });
   ```
 
@@ -90,7 +90,7 @@ about 4.6 MB (gzip) to the Worker, so deploying needs the Workers Paid plan.
 ## What to try
 
 - `Write a haiku about Durable Objects to /workspace/haiku.txt, then read it back.`
-- `Clone https://github.com/octocat/Hello-World into /workspace/hello, then show its git log.`
+- `List the files under /workspace and summarize the available project files.`
 - `Fetch https://example.com and tell me the page's title.`
 - While a turn runs, press Enter to queue a follow-up, Steer to join the
   running turn, or Stop to interrupt it.
@@ -105,7 +105,7 @@ tools are removed. `workspace.ts` adds its own through an OpenCode plugin.
 By default OpenCode wraps plugin tools in its `execute` code-mode tool;
 `options: { codemode: false }` offers each one to the model by name.
 
-There's no shell: `exec` runs JavaScript modules only, with no npm.
+There is no shell, terminal, npm or `exec` tool in this Free-compatible variant. It provides persistent file tools only.
 
 OpenCode's automations (reminders, timers, cron jobs) aren't supported here
 yet. In a Durable Object they would be created but never run, because

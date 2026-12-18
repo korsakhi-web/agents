@@ -32,6 +32,9 @@ jobs:
       - name: Build OpenCode and its dependencies
         run: pnpm exec nx run @cloudflare/agents-next-opencode-harness-example:build
 
+      - name: Typecheck OpenCode Harness
+        run: pnpm --filter '@cloudflare/agents-next-opencode-harness-example' typecheck
+
       - name: Bundle Worker without deployment
         run: |
           set -o pipefail

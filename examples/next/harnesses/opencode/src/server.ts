@@ -1,8 +1,5 @@
 import { DurableObject } from "cloudflare:workers";
 import { Workspace, type DurableObjectStorageLike } from "@cloudflare/computer";
-import { CodemodeBackend } from "@cloudflare/computer/backends/codemode";
-import { createGitClient } from "@cloudflare/computer/git";
-import { createGitModule } from "@cloudflare/computer/modules/git";
 import { OpenCodeWorkerd } from "@opencode/sdk/workerd";
 import { routeAgentRequest } from "agents";
 import { OpenCodeHarness } from "agents/harness/opencode";
@@ -12,29 +9,17 @@ import { WebSockets } from "agents/websockets";
 import { OpenCodeSessionSockets } from "./sockets";
 import { workspacePlugin } from "./workspace";
 
-export const MODEL_ID = "@cf/deepseek-ai/deepseek-v4.1-flash-1017";
+export const MODEL_ID = "@cf/zai-org/glm-4.7-flash";
 
 /** A playable OpenCode instance backed by one Durable Object. */
 export class OpenCodeAgent extends DurableObject<Env> {
   // Workers AI over the AI binding, as an OpenCode provider plugin.
   readonly ai = createAI({ binding: this.env.AI });
-  // Files in the object's own storage. `exec` runs JavaScript in a Worker
-  // Loader isolate with no network of its own. `git` turns on
-  // `workspace.git`, which `codemode:git` uses to clone over HTTPS from the host.
+  // Persistent file workspace backed by this Durable Object's SQLite storage.
+  // This Free-compatible configuration has no process execution backend.
+  // SQLite-backed persistent workspace; no paid execution backend.
   readonly workspace = new Workspace({
-    // SAFETY: DurableObjectStorage has every member DurableObjectStorageLike
-    // names; computer declares its own narrower type to avoid depending on
-    // workers-types.
-    storage: this.ctx.storage as unknown as DurableObjectStorageLike,
-    git: createGitClient(),
-    backends: [
-      new CodemodeBackend({
-        loader: this.env.LOADER,
-        root: "/workspace",
-        access: "read-write",
-        modules: { "codemode:git": createGitModule({ allowNetwork: true }) }
-      })
-    ]
+    storage: this.ctx.storage as unknown as DurableObjectStorageLike
   });
   readonly harness = new OpenCodeHarness({
     opencode: ({ storage }) =>

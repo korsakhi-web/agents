@@ -39,7 +39,7 @@ import "./styles.css";
 const OBJECT_KEY = "opencode-harness-object";
 const SESSION_KEY = "opencode-harness-session";
 const ROOT_SESSION = "ses_root";
-const MODEL = "@cf/deepseek-ai/deepseek-v4.1-flash-1017";
+const MODEL = "@cf/zai-org/glm-4.7-flash";
 
 const SUGGESTIONS = [
   {
@@ -50,15 +50,15 @@ const SUGGESTIONS = [
   },
   {
     icon: <CodeIcon size={15} />,
-    label: "Run JavaScript",
+    label: "Explore workspace",
     value:
-      "Use exec to run JavaScript that lists /workspace and returns the size of each file."
+      "List the files under /workspace and summarize the available project files."
   },
   {
     icon: <GitBranchIcon size={15} />,
-    label: "Clone a repo",
+    label: "Find references",
     value:
-      "Clone https://github.com/octocat/Hello-World into /workspace/hello, then show its git log."
+      "Search /workspace for references to Durable Objects and summarize the matching files."
   }
 ] satisfies Array<{ icon: ReactNode; label: string; value: string }>;
 
